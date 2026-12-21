@@ -1,0 +1,93 @@
+name: cashpoint
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: cashpoint_postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-app}
+      POSTGRES_USER: ${POSTGRES_USER:-app}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-app}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - network
+
+  redis:
+    image: redis:7-alpine
+    container_name: cashpoint_redis
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      timeout: 5s
+      retries: 5
+    networks:
+      - network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      target: dev
+    image: cashpoint_backend
+    container_name: cashpoint_backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/api/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+    environment:
+      APP_ENV: ${APP_ENV:-dev}
+      APP_NAME: ${APP_NAME}
+      APP_SECRET: ${APP_SECRET}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-app}:${POSTGRES_PASSWORD:-app}@postgres:5432/${POSTGRES_DB:-app}?serverVersion=16&charset=utf8
+      CLERK_JWKS_URI: ${CLERK_JWKS_URI}
+      CLERK_WEBHOOK_SECRET: ${CLERK_WEBHOOK_SECRET}
+      AWS_DEFAULT_REGION: ${AWS_DEFAULT_REGION:-us-east-2}
+      AWS_SES_ACCESS_KEY_ID: ${AWS_SES_ACCESS_KEY_ID}
+      AWS_SES_SECRET_ACCESS_KEY: ${AWS_SES_SECRET_ACCESS_KEY}
+      MAILER_DSN: ${MAILER_DSN}
+      MAILER_FROM: ${MAILER_FROM}
+      BACKUP_ALERT_TO: ${BACKUP_ALERT_TO}
+      AWS_S3_BACKUP_ACCESS_KEY_ID: ${AWS_S3_BACKUP_ACCESS_KEY_ID}
+      AWS_S3_BACKUP_SECRET_ACCESS_KEY: ${AWS_S3_BACKUP_SECRET_ACCESS_KEY}
+      AWS_S3_BACKUP_BUCKET: ${AWS_S3_BACKUP_BUCKET}
+      AWS_S3_BACKUP_KEEP_LAST: ${AWS_S3_BACKUP_KEEP_LAST:-4}
+      AWS_S3_BACKUP_WEBHOOK_SECRET: ${AWS_S3_BACKUP_WEBHOOK_SECRET}
+      FRONTEND_URL: ${FRONTEND_URL}
+      MERCURE_URL: ${MERCURE_URL}
+      MERCURE_PUBLIC_URL: ${MERCURE_PUBLIC_URL}
+      MERCURE_JWT_SECRET: ${MERCURE_JWT_SECRET}
+      CORS_ALLOW_ORIGIN: ${CORS_ALLOW_ORIGIN}
+      MESSENGER_TRANSPORT_DSN: redis://redis:6379/messages
+      DEFAULT_URI: ${DEFAULT_URI:-http://localhost}
+    networks:
+      - network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      target: dev
+    image: cashpoint_frontend
+    container_name: cashpoint_frontend
+    networks:
+      - network
+
+volumes:
+  postgres_data:
+
+networks:
+  network:
+    driver: bridge

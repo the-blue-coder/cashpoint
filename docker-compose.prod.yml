@@ -1,0 +1,38 @@
+name: cashpoint
+
+services:
+  postgres:
+    container_name: cashpoint_postgres
+    mem_limit: 128m
+    restart: unless-stopped
+    volumes:
+      - /var/data/cashpoint/postgres:/var/lib/postgresql/data
+
+  redis:
+    container_name: cashpoint_redis
+    mem_limit: 64m
+    restart: unless-stopped
+
+  backend:
+    image: cashpoint_backend
+    container_name: cashpoint_backend
+    mem_limit: 192m
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8003:80"
+    build:
+      target: prod
+
+  frontend:
+    image: cashpoint_frontend
+    container_name: cashpoint_frontend
+    mem_limit: 192m
+    environment:
+      NODE_OPTIONS: --max-old-space-size=144
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3006:3000"
+    build:
+      target: runner
+    env_file:
+      - ./frontend/.env

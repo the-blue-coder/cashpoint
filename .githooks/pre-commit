@@ -1,0 +1,77 @@
+#!/bin/bash
+# Repo-level guardrail, independent of which AI tool (or none) is committing:
+# on a feature/<spec-id> branch, refuse to commit unless .context/feature-specs/<spec-id>.md
+# exists and has been picked up by /dev (status is no longer "todo"). This is the
+# git-level backstop for the same rule the Claude Code PreToolUse hook
+# (.claude/hooks/enforce-spec-pipeline.sh) enforces at the tool-permission level -
+# this one holds even outside that tool, or if tool permissions are bypassed.
+#
+# Activate once per clone: git config core.hooksPath .githooks
+# (done automatically by /init-project; if you set this up by hand, do the same.)
+
+# On every branch: the staged Claude Code and OpenCode wrappers must match their staged sources.
+# The check runs on an export of the index, not the working tree, so wrappers regenerated but
+# never staged are caught.
+sync_paths=(.context/scripts/sync-wrappers.sh .context/commands .context/agents .claude/commands .claude/agents .opencode/commands .opencode/agents)
+if git cat-file -e :.context/scripts/sync-wrappers.sh 2>/dev/null; then
+	index_export=$(mktemp -d) || exit 1
+	trap 'rm -rf "$index_export"' EXIT
+	git ls-files -z -- "${sync_paths[@]}" | xargs -0 git checkout-index --prefix="$index_export/" -- || exit 1
+	if ! bash "$index_export/.context/scripts/sync-wrappers.sh" --check >&2; then
+		echo "Pre-commit gate: staged wrappers are out of date. Run bash .context/scripts/sync-wrappers.sh, then stage the result." >&2
+		exit 1
+	fi
+fi
+
+branch=$(git symbolic-ref --short HEAD 2>/dev/null)
+
+case "$branch" in
+    feature/*)
+        spec_id="${branch#feature/}"
+        ;;
+    *)
+        # Not a spec branch (main, a personal branch, etc.) - nothing to gate.
+        exit 0
+        ;;
+esac
+
+# Docs/tooling-only commits always pass, even on a feature/* branch - mirrors the
+# exclusion list in .claude/hooks/enforce-spec-pipeline.sh.
+staged=$(git diff --cached --name-only)
+non_doc_files=0
+
+while IFS= read -r file; do
+    [[ -z "$file" ]] && continue
+    case "$file" in
+        .context/*|.claude/*|.opencode/*|.githooks/*|.github/*|infra/*|docs/*| \
+        README.md|CHANGELOG.md|AGENTS.md|CLAUDE.md| \
+        .env|.env.*|.gitignore|.gitattributes|docker-compose*.yml)
+            ;;
+        *)
+            non_doc_files=1
+            ;;
+    esac
+done <<< "$staged"
+
+if [[ "$non_doc_files" -eq 0 ]]; then
+    exit 0
+fi
+
+spec_file=".context/feature-specs/${spec_id}.md"
+
+if [[ ! -f "$spec_file" ]]; then
+    echo "" >&2
+    echo "Pre-commit gate: no spec found for branch '$branch'." >&2
+    echo "Expected: $spec_file" >&2
+    echo "Run /spec first, or fix the branch name to match its spec ID." >&2
+    exit 1
+fi
+
+if grep -q "^status: todo" "$spec_file"; then
+    echo "" >&2
+    echo "Pre-commit gate: $spec_file is still status: todo." >&2
+    echo "Run /dev on this spec (it flips status to in-progress) before committing code on '$branch'." >&2
+    exit 1
+fi
+
+exit 0

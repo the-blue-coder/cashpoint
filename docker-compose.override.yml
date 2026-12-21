@@ -1,0 +1,23 @@
+name: cashpoint
+
+services:
+  backend:
+    ports:
+      - "8000:80"
+    environment:
+      CLERK_JWKS_URI: https://smashing-aphid-28.clerk.accounts.dev/.well-known/jwks.json
+    volumes:
+      - ./backend:/var/www/html
+      - /var/www/html/vendor
+
+  frontend:
+    ports:
+      - "3000:3000"
+    environment:
+      # Hot reload under Windows/macOS: host filesystem events don't reach the
+      # container via bind mount - poll the filesystem instead.
+      WATCHPACK_POLLING: "true"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+      - /app/.next

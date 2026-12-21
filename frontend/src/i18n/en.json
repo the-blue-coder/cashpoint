@@ -1,0 +1,229 @@
+{
+	"nav": {
+		"collapse": "Collapse",
+		"dashboard": "Dashboard",
+		"expand": "Expand",
+		"initialBalance": "Initial balances",
+		"operators": "Operators",
+		"profile": "Profile",
+		"settings": "Settings",
+		"signOut": "Sign out",
+		"transactions": "Transactions"
+	},
+	"dashboard": {
+		"dateRange": {
+			"from": "From",
+			"placeholder": "Select period",
+			"to": "To"
+		},
+		"sections": {
+			"balances": "Current balances (all time)",
+			"cashAvailable": "Available cash",
+			"commissions": "Commissions",
+			"commissionsTotal": "Total",
+			"transactions": "Transactions"
+		},
+		"stats": {
+			"byOperator": "By operator",
+			"byType": "By type",
+			"todayTotal": "Today's total"
+		},
+		"transactionStats": {
+			"amount": "Amount",
+			"commission": "Commission",
+			"operator": "Operator",
+			"total": "Total"
+		},
+		"title": "Dashboard"
+	},
+	"transactions": {
+		"title": "Transactions",
+		"newOperation": "New operation",
+		"form": {
+			"amountLabel": "Amount",
+			"amountPlaceholder": "Enter amount",
+			"commissionLabel": "Commission (Ar)",
+			"commissionPlaceholder": "Ex: 500",
+			"noteLabel": "Note (optional)",
+			"notePlaceholder": "Add a note…",
+			"operatorLabel": "Operator",
+			"selectOperator": "Select an operator",
+			"selectType": "Select a type",
+			"typeLabel": "Type"
+		},
+		"new": {
+			"backToList": "Back to list",
+			"submit": "Record operation",
+			"title": "New operation"
+		},
+		"edit": {
+			"backToList": "Back to list",
+			"submit": "Save changes",
+			"title": "Edit operation"
+		},
+		"delete": {
+			"message": "This action cannot be undone.",
+			"title": "Delete transaction"
+		},
+		"columns": {
+			"amount": "Amount",
+			"commission": "Commission",
+			"date": "Date",
+			"note": "Note",
+			"operator": "Operator",
+			"type": "Type"
+		},
+		"filters": {
+			"allOperators": "All operators",
+			"allTypes": "All types",
+			"dateFrom": "From",
+			"dateTo": "To"
+		},
+		"types": {
+			"deposit": "Deposit",
+			"personalWithdrawal": "Personal cash withdrawal",
+			"provisioning": "Cash provisioning",
+			"transfer": "Transfer",
+			"withdrawal": "Withdrawal"
+		}
+	},
+	"initialBalance": {
+		"title": "Initial Balances",
+		"modify": "Modify",
+		"cashLabel": "Initial cash",
+		"submit": "Save",
+		"cancel": "Cancel"
+	},
+	"operators": {
+		"title": "Operators",
+		"newOperator": "New operator",
+		"delete": {
+			"message": "This action is irreversible. The operator will be permanently deleted.",
+			"title": "Delete operator"
+		},
+		"columns": {
+			"code": "Code",
+			"name": "Name"
+		},
+		"form": {
+			"backToList": "Back to list",
+			"codeLabel": "Code",
+			"codePlaceholder": "ORANGE",
+			"editTitle": "Edit operator",
+			"nameLabel": "Name",
+			"namePlaceholder": "Orange Money",
+			"newTitle": "New operator",
+			"submitCreate": "Create operator",
+			"submitUpdate": "Save changes"
+		}
+	},
+	"profile": {
+		"title": "Profile",
+		"fields": {
+			"email": "Email",
+			"language": "Language"
+		},
+		"languages": {
+			"en": "English",
+			"fr": "French"
+		},
+		"submit": "Save changes",
+		"successMessage": "Profile updated."
+	},
+	"auth": {
+		"login": {
+			"title": "Sign in to your account",
+			"description": "Enter your credentials to access your account.",
+			"emailLabel": "Email address",
+			"emailPlaceholder": "you@example.com",
+			"passwordLabel": "Password",
+			"forgotPassword": "Forgot your password?",
+			"submit": "Sign in",
+			"submitting": "Signing in…",
+			"noAccount": "Don't have an account?",
+			"register": "Join waitlist",
+			"invalidCredentials": "Invalid email or password."
+		},
+		"register": {
+			"title": "Create your account",
+			"emailLabel": "Email address",
+			"emailPlaceholder": "you@example.com",
+			"passwordLabel": "Password",
+			"submit": "Create account",
+			"hasAccount": "Already have an account?",
+			"signIn": "Sign in"
+		},
+		"waitlist": {
+			"title": "Join the waitlist",
+			"description": "Cashpoint is in limited access. Leave your email and we'll reach out when a spot opens up.",
+			"emailLabel": "Email address",
+			"emailPlaceholder": "you@example.com",
+			"submit": "Join the waitlist",
+			"successTitle": "You're on the list!",
+			"successMessage": "Thanks! We'll contact you as soon as a spot is available.",
+			"backToLogin": "Back to sign in",
+			"hasAccount": "Already have an account?",
+			"signIn": "Sign in"
+		},
+		"forgotPassword": {
+			"title": "Forgot your password?",
+			"description": "Enter your email address and we'll send you a reset link.",
+			"emailLabel": "Email address",
+			"emailPlaceholder": "you@example.com",
+			"submit": "Send reset link",
+			"backToLogin": "Back to sign in",
+			"successMessage": "Check your inbox - we've sent you a reset link."
+		},
+		"resetPassword": {
+			"title": "Reset your password",
+			"passwordLabel": "New password",
+			"submit": "Reset password",
+			"successMessage": "Your password has been reset. You can now sign in."
+		}
+	},
+	"common": {
+		"cancel": "Cancel",
+		"delete": "Delete",
+		"edit": "Edit",
+		"error": "An error occurred. Please try again.",
+		"loading": "Loading…",
+		"locale": {
+			"en": "English",
+			"fr": "French"
+		},
+		"noData": "No data to display.",
+		"save": "Save"
+	},
+	"landing": {
+		"nav": {
+			"signIn": "Sign in",
+			"getStarted": "Get started"
+		},
+		"hero": {
+			"title": "Run your mobile-money cashpoint with confidence",
+			"description": "Cashpoint helps Malagasy gérants track their Orange Money, Mvola and Airtel Money operations - deposits, withdrawals, transfers - all in one place.",
+			"ctaPrimary": "Get started free",
+			"ctaSecondary": "Sign in"
+		},
+		"features": {
+			"title": "Everything you need",
+			"items": {
+				"one": {
+					"title": "Feature one",
+					"description": "Short description of what this feature does for the user."
+				},
+				"two": {
+					"title": "Feature two",
+					"description": "Short description of what this feature does for the user."
+				},
+				"three": {
+					"title": "Feature three",
+					"description": "Short description of what this feature does for the user."
+				}
+			}
+		},
+		"footer": {
+			"rights": "All rights reserved."
+		}
+	}
+}

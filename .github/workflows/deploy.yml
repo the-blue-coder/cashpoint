@@ -1,0 +1,30 @@
+name: Deploy to Contabo
+
+on:
+  push:
+    branches: [main]
+    # Pushes that only change agent workflow files never reach production.
+    paths-ignore:
+      - '.context/**'
+      - '.claude/**'
+      - '.opencode/**'
+      - '.githooks/**'
+      - 'AGENTS.md'
+      - 'CLAUDE.md'
+
+jobs:
+  deploy:
+    name: Deploy to Contabo
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy to Contabo
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.CONTABO_HOST }}
+          username: ${{ secrets.CONTABO_USER }}
+          key: ${{ secrets.CONTABO_SSH_PRIVATE_KEY }}
+          command_timeout: 30m
+          script: |
+            cd /home/www/cashpoint
+            bash infra/deploy.sh

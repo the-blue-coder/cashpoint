@@ -1,0 +1,229 @@
+{
+	"nav": {
+		"collapse": "Réduire",
+		"dashboard": "Tableau de bord",
+		"expand": "Développer",
+		"initialBalance": "Soldes initiaux",
+		"operators": "Opérateurs",
+		"profile": "Profil",
+		"settings": "Paramètres",
+		"signOut": "Se déconnecter",
+		"transactions": "Transactions"
+	},
+	"dashboard": {
+		"dateRange": {
+			"from": "Du",
+			"placeholder": "Sélectionner la période",
+			"to": "Au"
+		},
+		"sections": {
+			"balances": "Soldes actuels (toutes périodes)",
+			"cashAvailable": "Cash disponible",
+			"commissions": "Commissions",
+			"commissionsTotal": "Total",
+			"transactions": "Transactions"
+		},
+		"stats": {
+			"byOperator": "Par opérateur",
+			"byType": "Par type",
+			"todayTotal": "Total du jour"
+		},
+		"transactionStats": {
+			"amount": "Montant",
+			"commission": "Commission",
+			"operator": "Opérateur",
+			"total": "Montant total"
+		},
+		"title": "Tableau de bord"
+	},
+	"transactions": {
+		"title": "Transactions",
+		"newOperation": "Nouvelle opération",
+		"form": {
+			"amountLabel": "Montant",
+			"amountPlaceholder": "Saisir le montant",
+			"commissionLabel": "Commission (Ar)",
+			"commissionPlaceholder": "Ex : 500",
+			"noteLabel": "Note (optionnelle)",
+			"notePlaceholder": "Ajouter une note…",
+			"operatorLabel": "Opérateur",
+			"selectOperator": "Sélectionner un opérateur",
+			"selectType": "Sélectionner un type",
+			"typeLabel": "Type"
+		},
+		"new": {
+			"backToList": "Retour à la liste",
+			"submit": "Enregistrer l'opération",
+			"title": "Nouvelle opération"
+		},
+		"edit": {
+			"backToList": "Retour à la liste",
+			"submit": "Enregistrer les modifications",
+			"title": "Modifier l'opération"
+		},
+		"delete": {
+			"message": "Cette action est irréversible.",
+			"title": "Supprimer la transaction"
+		},
+		"columns": {
+			"amount": "Montant",
+			"commission": "Commission",
+			"date": "Date",
+			"note": "Note",
+			"operator": "Opérateur",
+			"type": "Type"
+		},
+		"filters": {
+			"allOperators": "Tous les opérateurs",
+			"allTypes": "Tous les types",
+			"dateFrom": "Du",
+			"dateTo": "Au"
+		},
+		"types": {
+			"deposit": "Dépôt",
+			"personalWithdrawal": "Retrait cash personnel",
+			"provisioning": "Approvisionnement cash",
+			"transfer": "Transfert",
+			"withdrawal": "Retrait"
+		}
+	},
+	"initialBalance": {
+		"title": "Soldes initiaux",
+		"modify": "Modifier",
+		"cashLabel": "Cash initial",
+		"submit": "Enregistrer",
+		"cancel": "Annuler"
+	},
+	"operators": {
+		"title": "Opérateurs",
+		"newOperator": "Nouvel opérateur",
+		"delete": {
+			"message": "Cette action est irréversible. L'opérateur sera définitivement supprimé.",
+			"title": "Supprimer l'opérateur"
+		},
+		"columns": {
+			"code": "Code",
+			"name": "Nom"
+		},
+		"form": {
+			"backToList": "Retour à la liste",
+			"codeLabel": "Code",
+			"codePlaceholder": "ORANGE",
+			"editTitle": "Modifier l'opérateur",
+			"nameLabel": "Nom",
+			"namePlaceholder": "Orange Money",
+			"newTitle": "Nouvel opérateur",
+			"submitCreate": "Créer l'opérateur",
+			"submitUpdate": "Enregistrer"
+		}
+	},
+	"profile": {
+		"title": "Profil",
+		"fields": {
+			"email": "Adresse e-mail",
+			"language": "Langue"
+		},
+		"languages": {
+			"en": "Anglais",
+			"fr": "Français"
+		},
+		"submit": "Enregistrer",
+		"successMessage": "Profil mis à jour."
+	},
+	"auth": {
+		"login": {
+			"title": "Connexion à votre compte",
+			"description": "Saisissez vos identifiants pour accéder à votre compte.",
+			"emailLabel": "Adresse e-mail",
+			"emailPlaceholder": "vous@exemple.com",
+			"passwordLabel": "Mot de passe",
+			"forgotPassword": "Mot de passe oublié ?",
+			"submit": "Se connecter",
+			"submitting": "Connexion…",
+			"noAccount": "Pas encore de compte ?",
+			"register": "Rejoindre la liste",
+			"invalidCredentials": "Email ou mot de passe incorrect."
+		},
+		"register": {
+			"title": "Créer votre compte",
+			"emailLabel": "Adresse e-mail",
+			"emailPlaceholder": "vous@exemple.com",
+			"passwordLabel": "Mot de passe",
+			"submit": "Créer un compte",
+			"hasAccount": "Vous avez déjà un compte ?",
+			"signIn": "Se connecter"
+		},
+		"waitlist": {
+			"title": "Rejoindre la liste d'attente",
+			"description": "Cashpoint est en accès limité. Laissez votre adresse e-mail et nous vous contacterons dès qu'une place se libère.",
+			"emailLabel": "Adresse e-mail",
+			"emailPlaceholder": "vous@exemple.com",
+			"submit": "Rejoindre la liste",
+			"successTitle": "Vous êtes sur la liste !",
+			"successMessage": "Merci ! Nous vous contacterons dès qu'une place est disponible.",
+			"backToLogin": "Retour à la connexion",
+			"hasAccount": "Vous avez déjà un compte ?",
+			"signIn": "Se connecter"
+		},
+		"forgotPassword": {
+			"title": "Mot de passe oublié ?",
+			"description": "Saisissez votre adresse e-mail et nous vous enverrons un lien de réinitialisation.",
+			"emailLabel": "Adresse e-mail",
+			"emailPlaceholder": "vous@exemple.com",
+			"submit": "Envoyer le lien",
+			"backToLogin": "Retour à la connexion",
+			"successMessage": "Consultez votre boîte mail - nous vous avons envoyé un lien de réinitialisation."
+		},
+		"resetPassword": {
+			"title": "Réinitialiser votre mot de passe",
+			"passwordLabel": "Nouveau mot de passe",
+			"submit": "Réinitialiser le mot de passe",
+			"successMessage": "Votre mot de passe a été réinitialisé. Vous pouvez maintenant vous connecter."
+		}
+	},
+	"common": {
+		"cancel": "Annuler",
+		"delete": "Supprimer",
+		"edit": "Modifier",
+		"error": "Une erreur est survenue. Veuillez réessayer.",
+		"loading": "Chargement…",
+		"locale": {
+			"en": "Anglais",
+			"fr": "Français"
+		},
+		"noData": "Aucune donnée à afficher.",
+		"save": "Enregistrer"
+	},
+	"landing": {
+		"nav": {
+			"signIn": "Se connecter",
+			"getStarted": "Commencer"
+		},
+		"hero": {
+			"title": "Gérez votre point de mobile-money en toute confiance",
+			"description": "Cashpoint aide les gérants malgaches à suivre leurs opérations Orange Money, Mvola et Airtel Money - dépôts, retraits, transferts - au même endroit.",
+			"ctaPrimary": "Commencer gratuitement",
+			"ctaSecondary": "Se connecter"
+		},
+		"features": {
+			"title": "Tout ce qu'il vous faut",
+			"items": {
+				"one": {
+					"title": "Fonctionnalité une",
+					"description": "Brève description de ce que cette fonctionnalité apporte à l'utilisateur."
+				},
+				"two": {
+					"title": "Fonctionnalité deux",
+					"description": "Brève description de ce que cette fonctionnalité apporte à l'utilisateur."
+				},
+				"three": {
+					"title": "Fonctionnalité trois",
+					"description": "Brève description de ce que cette fonctionnalité apporte à l'utilisateur."
+				}
+			}
+		},
+		"footer": {
+			"rights": "Tous droits réservés."
+		}
+	}
+}
